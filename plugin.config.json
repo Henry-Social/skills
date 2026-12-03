@@ -1,0 +1,29 @@
+{
+  "name": "henry",
+  "displayName": "Henry",
+  "marketplace": "henrylabs",
+  "marketplaceDescription": "Henry's agent plugin marketplace: agentic commerce (product search, universal carts, hosted checkout) for AI agents.",
+  "version": "0.2.0",
+  "description": "Shop and build with Henry's agentic-commerce API: cross-merchant product search, universal carts, hosted checkout, and order tracking. Bundles the Henry MCP server plus the use-henry, shop, and integrate skills.",
+  "shortDescription": "Agentic commerce: product search, carts, checkout",
+  "longDescription": "Henry gives agents live commerce tools — cross-merchant product search, universal carts, and hosted checkout — plus skills that teach agents to shop with those tools and to integrate Henry into the apps they build.",
+  "author": {
+    "name": "Henry",
+    "email": "support@henrylabs.ai",
+    "url": "https://henrylabs.ai"
+  },
+  "homepage": "https://docs.henrylabs.ai/v1/sdk/server/agents/skills",
+  "repository": "https://github.com/Henry-Social/skills",
+  "license": "Apache-2.0",
+  "keywords": ["commerce", "shopping", "checkout", "cart", "mcp", "henry"],
+  "category": "commerce",
+  "defaultPrompts": [
+    "Use Henry to find white sneakers under $100 and build a cart.",
+    "Use Henry to add product search and checkout to my app."
+  ],
+  "mcp": {
+    "server": "henry",
+    "url": "https://mcp.henrylabs.ai/mcp",
+    "keyEnv": "HENRY_SDK_API_KEY"
+  }
+}

@@ -7,14 +7,12 @@
     {
       "name": "henry",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/Henry-Social/skills.git",
-        "path": "./",
-        "ref": "main"
+        "source": "local",
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
-        "authentication": "ON_FIRST_USE"
+        "authentication": "ON_USE"
       },
       "category": "commerce"
     }

@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderFiles } from "./build";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -383,6 +384,27 @@ if (cursorEntry.source !== "./") {
   );
 }
 
+// ─── Devin plugin manifest ──────────────────────────────────────────────────
+
+const devin = readJson(".devin-plugin/plugin.json");
+if (devin.name !== manifest.name) {
+  fail(
+    `.devin-plugin/plugin.json "name" must match the plugin ("${String(manifest.name)}")`,
+  );
+}
+
+// ─── Generated files ────────────────────────────────────────────────────────
+// Every manifest and MCP config is rendered from plugin.config.json. Compare
+// parsed JSON so Biome reformatting doesn't count as drift.
+
+for (const [path, contents] of renderFiles()) {
+  if (canonical(readJson(path)) !== canonical(JSON.parse(contents))) {
+    fail(
+      `${path} is out of date with plugin.config.json — run \`bun run build\` in apps/public-skills`,
+    );
+  }
+}
+
 console.log(
-  `skills: ok (${servers.length} MCP server${servers.length === 1 ? "" : "s"}, ${skillDirs.length} skill${skillDirs.length === 1 ? "" : "s"}, claude + codex + cursor plugins)`,
+  `skills: ok (${servers.length} MCP server${servers.length === 1 ? "" : "s"}, ${skillDirs.length} skill${skillDirs.length === 1 ? "" : "s"}, claude + codex + cursor + devin plugins)`,
 );

@@ -1,0 +1,20 @@
+{
+  "name": "henry",
+  "displayName": "Henry",
+  "description": "Henry gives agents live commerce tools — cross-merchant product search, universal carts, and hosted checkout — plus skills that teach agents to shop with those tools and to integrate Henry into the apps they build.",
+  "shortDescription": "Agentic commerce: product search, carts, checkout",
+  "setup": {
+    "notice": "Needs a Henry API key: create an app at app.henrylabs.ai and copy its key from Developer settings. Start with a sandbox key."
+  },
+  "homepage": "https://docs.henrylabs.ai/v1/sdk/server/agents/skills",
+  "repository": "https://github.com/Henry-Social/skills",
+  "keywords": ["commerce", "shopping", "checkout", "cart", "mcp", "henry"],
+  "mcpServers": {
+    "henry": {
+      "url": "https://mcp.henrylabs.ai/mcp",
+      "headers": {
+        "x-api-key": "${HENRY_SDK_API_KEY}"
+      }
+    }
+  }
+}

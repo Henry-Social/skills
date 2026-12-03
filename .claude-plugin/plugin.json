@@ -1,6 +1,6 @@
 {
   "name": "henry",
-  "description": "Shop and build with Henry's agentic-commerce API: cross-merchant product search, universal carts, hosted checkout, and order tracking. Bundles the Henry MCP server plus /henry:integrate and /henry:shop skills.",
+  "description": "Shop and build with Henry's agentic-commerce API: cross-merchant product search, universal carts, hosted checkout, and order tracking. Bundles the Henry MCP server plus the use-henry, shop, and integrate skills.",
   "license": "Apache-2.0",
   "author": {
     "name": "Henry",
